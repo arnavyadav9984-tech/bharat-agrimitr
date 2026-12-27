@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="hi">
+<!DOCTYPE html><html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#b51f24">
-<title>Bharat Agrimitr</title>
-
-<style>
+<meta name="theme-color" content="#14532d">
+<title>Bharat Agrimitr</title><style>
 * {
   margin: 0;
   padding: 0;
@@ -17,6 +14,7 @@
 body {
   background: #f5f8f5;
   color: #173c28;
+  padding-bottom: 85px;
 }
 
 /* Splash Screen */
@@ -45,15 +43,8 @@ body {
   margin-bottom: 20px;
 }
 
-#splash h1 {
-  font-size: 30px;
-  font-weight: bold;
-}
-
-#splash p {
-  margin-top: 10px;
-  font-size: 15px;
-}
+#splash h1 { font-size: 30px; }
+#splash p { margin-top: 10px; font-size: 15px; }
 
 .loader {
   margin-top: 35px;
@@ -76,19 +67,11 @@ header {
   padding: 20px 15px;
 }
 
-header h2 {
-  font-size: 23px;
-}
-
-header p {
-  font-size: 13px;
-  margin-top: 5px;
-}
+header h2 { font-size: 23px; }
+header p { font-size: 13px; margin-top: 5px; }
 
 /* Search */
-.search {
-  padding: 15px;
-}
+.search { padding: 15px; }
 
 .search input {
   width: 100%;
@@ -107,24 +90,12 @@ header p {
   color: white;
 }
 
-.banner h2 {
-  font-size: 23px;
-}
-
-.banner p {
-  margin-top: 10px;
-  font-size: 14px;
-}
+.banner h2 { font-size: 23px; }
+.banner p { margin-top: 10px; font-size: 14px; }
 
 /* Sections */
-.section {
-  padding: 10px 15px;
-}
-
-.section h3 {
-  margin-bottom: 15px;
-  font-size: 20px;
-}
+.section { padding: 10px 15px; }
+.section h3 { margin-bottom: 15px; font-size: 20px; }
 
 .grid {
   display: grid;
@@ -141,22 +112,11 @@ header p {
   cursor: pointer;
 }
 
-.card .icon {
-  font-size: 35px;
-  margin-bottom: 10px;
-}
+.card .icon { font-size: 35px; margin-bottom: 10px; }
+.card h4 { font-size: 15px; }
+.card p { font-size: 12px; color: #777; margin-top: 6px; }
 
-.card h4 {
-  font-size: 15px;
-}
-
-.card p {
-  font-size: 12px;
-  color: #777;
-  margin-top: 6px;
-}
-
-/* Store */
+/* Store and other pages */
 .store-box {
   margin: 20px 15px;
   padding: 20px;
@@ -165,7 +125,9 @@ header p {
   box-shadow: 0 2px 8px #00000010;
 }
 
-button {
+.store-box h3 { margin-bottom: 12px; }
+
+.action-btn {
   border: none;
   background: #176b38;
   color: white;
@@ -193,124 +155,150 @@ footer {
   font-size: 13px;
 }
 
-.hidden {
-  display: none;
+.hidden { display: none !important; }
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background: #14532d;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 -3px 12px #00000020;
+  padding-bottom: env(safe-area-inset-bottom);
 }
-</style>
-</head>
 
-<body>
+.bottom-nav button {
+  flex: 1;
+  height: 65px;
+  border: none;
+  background: transparent;
+  color: #ffffffcc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 21px;
+  cursor: pointer;
+  margin: 0;
+  padding: 5px 0;
+  border-radius: 0;
+}
 
-<!-- Splash Screen -->
-<div id="splash">
+.bottom-nav button span {
+  font-size: 10px;
+}
+
+.bottom-nav button.active {
+  color: white;
+  background: #267447;
+  border-top: 3px solid #a7e8b5;
+}
+
+@media (max-width: 360px) {
+  .bottom-nav button span { font-size: 9px; }
+}
+</style></head><body><div id="splash">
   <div class="logo">🌾</div>
   <h1>Bharat Agrimitr</h1>
   <p>किसान का सच्चा साथी</p>
   <div class="loader"></div>
-</div>
-
-<!-- Main App -->
-<div id="app">
-
-<header>
+</div><div id="app"><!-- Home Page --><div id="homeContent"><header>
   <h2>🌱 Bharat Agrimitr</h2>
   <p>किसानों का अपना डिजिटल प्लेटफॉर्म</p>
-</header>
-
-<div class="search">
+</header><div class="search">
   <input type="search" placeholder="यहाँ खोजें...">
-</div>
-
-<div class="banner">
+</div><div class="banner">
   <h2>खेती को बनाएँ स्मार्ट!</h2>
   <p>खेती की जानकारी और सुविधाएँ अब एक ही जगह।</p>
+</div><section class="section">
+  <h3>हमारी सेवाएँ</h3>  <div class="grid"><div class="card" onclick="showSection('store')">
+  <div class="icon">🛒</div>
+  <h4>Agri Store</h4>
+  <p>कृषि दुकान और उत्पाद</p>
 </div>
 
-<section class="section">
-  <h3>हमारी सेवाएँ</h3>
+<div class="card" onclick="showSection('doctor')">
+  <div class="icon">🤖</div>
+  <h4>AI Crop Doctor</h4>
+  <p>फसल की समस्या की जानकारी</p>
+</div>
 
-  <div class="grid">
+<div class="card" onclick="showSection('weather')">
+  <div class="icon">🌦️</div>
+  <h4>Live Weather</h4>
+  <p>मौसम की जानकारी</p>
+</div>
 
-    <div class="card" onclick="showSection('store')">
-      <div class="icon">🛒</div>
-      <h4>Agri Store</h4>
-      <p>कृषि दुकान और उत्पाद</p>
-    </div>
+<div class="card" onclick="showSection('community')">
+  <div class="icon">👨‍🌾</div>
+  <h4>Farmer Community</h4>
+  <p>किसानों का नेटवर्क</p>
+</div>
 
-    <div class="card" onclick="showSection('doctor')">
-      <div class="icon">🤖</div>
-      <h4>AI Crop Doctor</h4>
-      <p>फसल की समस्या की जानकारी</p>
-    </div>
-
-    <div class="card" onclick="showSection('weather')">
-      <div class="icon">🌦️</div>
-      <h4>Live Weather</h4>
-      <p>मौसम की जानकारी</p>
-    </div>
-
-    <div class="card" onclick="showSection('community')">
-      <div class="icon">👨‍🌾</div>
-      <h4>Farmer Community</h4>
-      <p>किसानों का नेटवर्क</p>
-    </div>
-
-    <div class="card" onclick="showSection('partnership')">
-      <div class="icon">🤝</div>
-      <h4>Business Partnership</h4>
-      <p>व्यापार में साझेदारी</p>
-    </div>
+<div class="card" onclick="showSection('partnership')">
+  <div class="icon">🤝</div>
+  <h4>Business Partnership</h4>
+  <p>व्यापार में साझेदारी</p>
+</div>
 
   </div>
 </section>
-
-<!-- Store Section -->
-<div class="store-box" id="store">
+</div><!-- Agri Store --><div class="store-box hidden" id="store">
   <h3>🛒 Agri Store</h3>
   <p>अपने आसपास की कृषि दुकानें और उत्पाद खोजें।</p>
-  <button onclick="showSeller()">अपना स्टोर जोड़ें</button>
-
-  <div id="sellerForm" class="hidden">
+  <button class="action-btn" onclick="showSeller()">अपना स्टोर जोड़ें</button>  <div id="sellerForm" class="hidden">
     <h3 style="margin-top:20px;">दुकानदार रजिस्ट्रेशन</h3>
     <input type="text" placeholder="दुकान का नाम">
     <input type="text" placeholder="दुकानदार का नाम">
     <input type="text" placeholder="जिले और शहर का नाम">
     <input type="tel" placeholder="मोबाइल नंबर">
     <textarea placeholder="दुकान की जानकारी"></textarea>
-    <button onclick="alert('यह डेमो फॉर्म है। अभी जानकारी सेव नहीं होती।')">
+    <button class="action-btn" onclick="alert('यह डेमो फॉर्म है। अभी जानकारी सेव नहीं होती।')">
       रजिस्ट्रेशन भेजें
     </button>
   </div>
-</div>
-
-<div class="store-box hidden" id="doctor">
+</div><!-- AI Doctor --><div class="store-box hidden" id="doctor">
   <h3>🤖 AI Crop Doctor</h3>
   <p>यहाँ आगे फसल की फोटो और समस्या के आधार पर जानकारी मिलेगी।</p>
-</div>
-
-<div class="store-box hidden" id="weather">
+</div><!-- Weather --><div class="store-box hidden" id="weather">
   <h3>🌦️ Live Weather</h3>
   <p>यहाँ आगे लाइव मौसम की सुविधा जोड़ी जाएगी।</p>
-</div>
-
-<div class="store-box hidden" id="community">
+</div><!-- Community --><div class="store-box hidden" id="community">
   <h3>👨‍🌾 Farmer Community</h3>
   <p>यहाँ किसान आपस में चर्चा कर सकेंगे।</p>
-</div>
-
-<div class="store-box hidden" id="partnership">
+</div><!-- Partnership --><div class="store-box hidden" id="partnership">
   <h3>🤝 Business Partnership</h3>
   <p>यहाँ कंपनियों के साथ साझेदारी की सुविधा मिलेगी।</p>
-</div>
-
-<footer>
+</div><!-- Account --><div class="store-box hidden" id="account">
+  <h3>👤 My Account</h3>
+  <p>यहाँ आगे किसान और दुकानदार के Login तथा Registration की सुविधा जोड़ी जाएगी।</p>
+</div><footer id="homeFooter">
   © 2026 Bharat Agrimitr<br>
   किसान का सच्चा साथी 🌱
-</footer>
-
-</div>
-
-<script>
+</footer></div><!-- Bottom Navigation --><nav class="bottom-nav">
+  <button class="active" data-page="home" onclick="showSection('home')">
+    🏠<span>Home</span>
+  </button>
+  <button data-page="store" onclick="showSection('store')">
+    🛒<span>Agri Store</span>
+  </button>
+  <button data-page="doctor" onclick="showSection('doctor')">
+    🌱<span>AI Doctor</span>
+  </button>
+  <button data-page="weather" onclick="showSection('weather')">
+    ☀️<span>Weather</span>
+  </button>
+  <button data-page="account" onclick="showSection('account')">
+    👤<span>Account</span>
+  </button>
+</nav><script>
 setTimeout(function() {
   document.getElementById("splash").style.display = "none";
 }, 2500);
@@ -320,24 +308,36 @@ function showSeller() {
 }
 
 function showSection(id) {
-  const sections = [
+  const pages = [
     "store",
     "doctor",
     "weather",
     "community",
-    "partnership"
+    "partnership",
+    "account"
   ];
 
-  sections.forEach(function(section) {
-    document.getElementById(section).classList.add("hidden");
+  pages.forEach(function(page) {
+    document.getElementById(page).classList.add("hidden");
   });
 
-  document.getElementById(id).classList.remove("hidden");
-  document.getElementById(id).scrollIntoView({
-    behavior: "smooth"
+  const homeContent = document.getElementById("homeContent");
+  const homeFooter = document.getElementById("homeFooter");
+
+  if (id === "home") {
+    homeContent.classList.remove("hidden");
+    homeFooter.classList.remove("hidden");
+  } else {
+    homeContent.classList.add("hidden");
+    homeFooter.classList.add("hidden");
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  document.querySelectorAll(".bottom-nav button").forEach(function(btn) {
+    btn.classList.toggle("active", btn.dataset.page === id);
   });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
-</script>
-
-</body>
+</script></body>
 </html>
