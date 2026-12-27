@@ -161,4 +161,183 @@ header p {
   margin: 20px 15px;
   padding: 20px;
   background: white;
-  border
+  border-radius: 15px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+button {
+  border: none;
+  background: #176b38;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 12px;
+  width: 100%;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+  <div class="logo">🌾</div>
+  <h1>Bharat Agrimitr</h1>
+  <p>किसान का सच्चा साथी</p>
+  <div class="loader"></div>
+</div>
+
+<!-- Main App -->
+<div id="app">
+
+<header>
+  <h2>🌱 Bharat Agrimitr</h2>
+  <p>किसानों का अपना डिजिटल प्लेटफॉर्म</p>
+</header>
+
+<div class="search">
+  <input type="search" placeholder="यहाँ खोजें...">
+</div>
+
+<div class="banner">
+  <h2>खेती को बनाएँ स्मार्ट!</h2>
+  <p>खेती की जानकारी और सुविधाएँ अब एक ही जगह।</p>
+</div>
+
+<section class="section">
+  <h3>हमारी सेवाएँ</h3>
+
+  <div class="grid">
+
+    <div class="card" onclick="showSection('store')">
+      <div class="icon">🛒</div>
+      <h4>Agri Store</h4>
+      <p>कृषि दुकान और उत्पाद</p>
+    </div>
+
+    <div class="card" onclick="showSection('doctor')">
+      <div class="icon">🤖</div>
+      <h4>AI Crop Doctor</h4>
+      <p>फसल की समस्या की जानकारी</p>
+    </div>
+
+    <div class="card" onclick="showSection('weather')">
+      <div class="icon">🌦️</div>
+      <h4>Live Weather</h4>
+      <p>मौसम की जानकारी</p>
+    </div>
+
+    <div class="card" onclick="showSection('community')">
+      <div class="icon">👨‍🌾</div>
+      <h4>Farmer Community</h4>
+      <p>किसानों का नेटवर्क</p>
+    </div>
+
+    <div class="card" onclick="showSection('partnership')">
+      <div class="icon">🤝</div>
+      <h4>Business Partnership</h4>
+      <p>व्यापार में साझेदारी</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Store Section -->
+<div class="store-box" id="store">
+  <h3>🛒 Agri Store</h3>
+  <p>अपने आसपास की कृषि दुकानें और उत्पाद खोजें।</p>
+  <button onclick="showSeller()">अपना स्टोर जोड़ें</button>
+
+  <div id="sellerForm" class="hidden">
+    <h3 style="margin-top:20px;">दुकानदार रजिस्ट्रेशन</h3>
+    <input type="text" placeholder="दुकान का नाम">
+    <input type="text" placeholder="दुकानदार का नाम">
+    <input type="text" placeholder="जिले और शहर का नाम">
+    <input type="tel" placeholder="मोबाइल नंबर">
+    <textarea placeholder="दुकान की जानकारी"></textarea>
+    <button onclick="alert('यह डेमो फॉर्म है। अभी जानकारी सेव नहीं होती।')">
+      रजिस्ट्रेशन भेजें
+    </button>
+  </div>
+</div>
+
+<div class="store-box hidden" id="doctor">
+  <h3>🤖 AI Crop Doctor</h3>
+  <p>यहाँ आगे फसल की फोटो और समस्या के आधार पर जानकारी मिलेगी।</p>
+</div>
+
+<div class="store-box hidden" id="weather">
+  <h3>🌦️ Live Weather</h3>
+  <p>यहाँ आगे लाइव मौसम की सुविधा जोड़ी जाएगी।</p>
+</div>
+
+<div class="store-box hidden" id="community">
+  <h3>👨‍🌾 Farmer Community</h3>
+  <p>यहाँ किसान आपस में चर्चा कर सकेंगे।</p>
+</div>
+
+<div class="store-box hidden" id="partnership">
+  <h3>🤝 Business Partnership</h3>
+  <p>यहाँ कंपनियों के साथ साझेदारी की सुविधा मिलेगी।</p>
+</div>
+
+<footer>
+  © 2026 Bharat Agrimitr<br>
+  किसान का सच्चा साथी 🌱
+</footer>
+
+</div>
+
+<script>
+setTimeout(function() {
+  document.getElementById("splash").style.display = "none";
+}, 2500);
+
+function showSeller() {
+  document.getElementById("sellerForm").classList.toggle("hidden");
+}
+
+function showSection(id) {
+  const sections = [
+    "store",
+    "doctor",
+    "weather",
+    "community",
+    "partnership"
+  ];
+
+  sections.forEach(function(section) {
+    document.getElementById(section).classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
